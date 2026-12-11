@@ -20,8 +20,8 @@ export class PayError extends Error {
 
 function secretKey() {
   const k = String(process.env.STRIPE_SECRET_KEY || '').trim().replace(/^["']|["']$/g, '');
-  if (!k) { console.error('STRIPE_SECRET_KEY is missing'); throw new PayError('not_configured', 503); }
-  if (!/^(sk|rk)_(live|test)_/.test(k)) { console.error('STRIPE_SECRET_KEY has an unexpected format, starts with', k.slice(0, 3)); throw new PayError('not_configured', 503); }
+  if (!k) { console.error('STRIPE_SECRET_KEY is missing'); throw new PayError('key_missing', 503); }
+  if (!/^(sk|rk)_(live|test)_/.test(k)) { console.error('STRIPE_SECRET_KEY has an unexpected format, starts with', k.slice(0, 3)); throw new PayError('key_format', 503); }
   return k;
 }
 
