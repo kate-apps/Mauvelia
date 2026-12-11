@@ -914,7 +914,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   }
   function errorText(err, fi) {
     var c = err && err.code || '';
-    if (c === 'not_configured' || c === 'product_not_found' || c === 'http_404' || (err && err.name === 'TypeError'))
+    if (c === 'not_configured' || c === 'key_missing' || c === 'key_format' || c === 'product_not_found' || c === 'http_404' || (err && err.name === 'TypeError'))
       return fi ? 'Maksaminen ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.' : 'Payment is not available right now. Please try again later.';
     if (c === 'bad_email') return fi ? 'Tarkista sähköpostiosoite.' : 'Please check the email address.';
     return fi ? 'Jokin meni pieleen. Yritä hetken päästä uudelleen.' : 'Something went wrong. Please try again in a moment.';
