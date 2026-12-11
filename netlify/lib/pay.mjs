@@ -1,6 +1,6 @@
 // Shared payment helpers for the Netlify Functions.
 // Secrets come only from Netlify environment variables, never from the browser.
-//   STRIPE_SECRET_KEY  (required)  Stripe secret key, sk_live_... or sk_test_...
+//   STRIPE_SECRET_KEY  (required)  Stripe secret key (sk_live_/sk_test_) or restricted key (rk_live_/rk_test_)
 //   STRIPE_PRICE_ID    (optional)  price_...; if missing, the product is looked up by name
 import crypto from 'node:crypto';
 import { APP } from './app.mjs';
@@ -20,7 +20,7 @@ export class PayError extends Error {
 
 function secretKey() {
   const k = process.env.STRIPE_SECRET_KEY;
-  if (!k || !/^sk_(live|test)_/.test(k)) throw new PayError('not_configured', 503);
+  if (!k || !/^(sk|rk)_(live|test)_/.test(k)) throw new PayError('not_configured', 503);
   return k;
 }
 
